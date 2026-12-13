@@ -157,7 +157,7 @@ export default function UploadPage() {
 
   const handleCopyCommand = async () => {
     try {
-      await navigator.clipboard.writeText("npx agentscore export");
+      await navigator.clipboard.writeText("node cli/dist/cli.js export");
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch { /* */ }
@@ -179,11 +179,11 @@ export default function UploadPage() {
               Recommended: Use the CLI
             </h2>
             <p className="text-sm text-white/60 mb-3">
-              The fastest way to get your score — one command, 30 seconds:
+              The fastest way to get your score. Build the CLI once from the repo (cd cli && npm install && npm run build), then run:
             </p>
             <div className="flex items-center gap-2 rounded-lg bg-black/40 px-4 py-3 font-mono text-sm">
               <span className="text-emerald-400">$</span>
-              <span className="flex-1 text-white">npx agentscore export</span>
+              <span className="flex-1 text-white">node cli/dist/cli.js export</span>
               <button
                 onClick={handleCopyCommand}
                 className="text-white/40 hover:text-white transition-colors"
@@ -192,7 +192,7 @@ export default function UploadPage() {
               </button>
             </div>
             <p className="text-xs text-white/30 mt-2">
-              Or save first: <code className="text-white/50">npx agentscore export --save</code>
+              Or save first: <code className="text-white/50">node cli/dist/cli.js export --save</code>
             </p>
           </div>
 

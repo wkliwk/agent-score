@@ -46,13 +46,13 @@ function printHelp(): void {
       chalk.cyan("  --version  ") +
       chalk.white("Print the CLI version\n\n") +
       chalk.gray("Quick start:\n") +
-      chalk.white("  npx agentscore export              ") +
+      chalk.white("  node cli/dist/cli.js export              ") +
       chalk.gray("# Score your setup\n") +
-      chalk.white("  npx agentscore bundle              ") +
+      chalk.white("  node cli/dist/cli.js bundle              ") +
       chalk.gray("# Share your agents + skills\n") +
-      chalk.white("  npx agentscore import @username     ") +
+      chalk.white("  node cli/dist/cli.js import @username     ") +
       chalk.gray("# Install someone's setup\n") +
-      chalk.white("  npx agentscore import --rollback    ") +
+      chalk.white("  node cli/dist/cli.js import --rollback    ") +
       chalk.gray("# Undo last import\n\n") +
       chalk.gray("Environment:\n") +
       chalk.gray("  AGENTSCORE_API_URL  Override API endpoint (default: https://agentscore.dev)\n") +

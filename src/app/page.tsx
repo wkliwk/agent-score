@@ -83,7 +83,7 @@ const HOW_IT_WORKS = [
     icon: Terminal,
     title: "Run the CLI",
     description:
-      "Run `npx agentscore export` in your terminal. It scans ~/.claude/ and builds a privacy-safe manifest of your setup in seconds.",
+      "Build the CLI from the repo, then run `node cli/dist/cli.js export` in your terminal. It scans ~/.claude/ and builds a privacy-safe manifest of your setup in seconds.",
     accent: "#3b82f6",
   },
   {
@@ -434,19 +434,19 @@ export default async function HomePage() {
             Score your setup in 30 seconds
           </h2>
           <p className="mt-3 text-white/55 text-sm mb-8">
-            Three commands. No global install required.
+            Run it from the repo. The CLI is not published to npm yet.
           </p>
 
           <div className="mx-auto max-w-md space-y-3 text-left">
             <div className="flex items-center gap-3 rounded-xl bg-[#111] border border-white/10 px-4 py-3">
               <span className="text-xs font-bold text-white/30 w-4">1</span>
               <code className="flex-1 font-mono text-sm text-emerald-400">
-                npx agentscore export
+                node cli/dist/cli.js export
               </code>
-              <CopyButton text="npx agentscore export" />
+              <CopyButton text="node cli/dist/cli.js export" />
             </div>
             <p className="text-xs text-white/40 pl-7">
-              Scans ~/.claude/ and shows your score preview
+              First build once: cd cli && npm install && npm run build. Then this scans ~/.claude/ and shows your score preview
             </p>
 
             <div className="flex items-center gap-3 rounded-xl bg-[#111] border border-white/10 px-4 py-3">

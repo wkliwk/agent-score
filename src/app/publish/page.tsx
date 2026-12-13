@@ -119,7 +119,7 @@ export default function PublishPage() {
       if (!res.ok) {
         if (res.status === 401) {
           setError(
-            "Authentication required. Please sign in first via CLI: npx agentscore export"
+            "Authentication required. Please sign in first via CLI: node cli/dist/cli.js export"
           );
         } else {
           setError(data.error ?? "Failed to publish bundle");
