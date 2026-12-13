@@ -16,10 +16,10 @@
 
 ### 1. Manifest Export (CLI)
 
-**Description:** A Node.js CLI tool (`npx agentscore export`) that scans the user's `~/.claude/` directory, builds a structured manifest of their Claude Code setup, shows a score preview, and submits it to AgentScore.
+**Description:** A Node.js CLI tool (`node cli/dist/cli.js export`) that scans the user's `~/.claude/` directory, builds a structured manifest of their Claude Code setup, shows a score preview, and submits it to AgentScore.
 
 **User flow:**
-1. User runs `npx agentscore export` in their terminal.
+1. User runs `node cli/dist/cli.js export` in their terminal.
 2. CLI scans `~/.claude/` and collects agents, MCP servers, hooks, commands, memory structure, and workflow config.
 3. A score preview is printed to the terminal.
 4. The full manifest JSON is printed with syntax highlighting.
@@ -32,7 +32,7 @@
 - `--auto` — skips the display and confirmation prompt (for scripted/CI use).
 
 **Acceptance criteria:**
-- [ ] User can run `npx agentscore export` without installing anything globally.
+- [ ] User can run `node cli/dist/cli.js export` from a local clone after `cd cli && npm install && npm run build`. The CLI is not published to npm: the npm package name `agentscore` belongs to another maintainer, so documentation must never tell users to run `npx agentscore`.
 - [ ] CLI scans `~/.claude/` and produces a manifest with all required sections: `agents`, `memory`, `mcpServers`, `hooks`, `commands`, `projects`, `workflows`.
 - [ ] Score preview is printed before submission.
 - [ ] Manifest JSON is displayed with syntax highlighting before the confirmation prompt.
@@ -227,21 +227,21 @@
 5. Clicking "Sign Out" clears the session.
 
 **User flow (CLI):**
-1. On first `npx agentscore export`, if no token is stored, the CLI opens a browser window to complete GitHub OAuth.
+1. On first `node cli/dist/cli.js export`, if no token is stored, the CLI opens a browser window to complete GitHub OAuth.
 2. After authorization, a session token is stored locally.
 3. The token is checked on subsequent runs; expired tokens trigger re-authentication.
-4. `npx agentscore login` — initiates login explicitly.
-5. `npx agentscore logout` — clears the stored token.
-6. `npx agentscore whoami` — prints the currently authenticated username.
+4. `node cli/dist/cli.js login` — initiates login explicitly.
+5. `node cli/dist/cli.js logout` — clears the stored token.
+6. `node cli/dist/cli.js whoami` — prints the currently authenticated username.
 
 **Acceptance criteria:**
 - [ ] User can sign in via the "Sign In" link in the navbar using GitHub OAuth.
 - [ ] After sign-in, the navbar reflects the authenticated state.
 - [ ] User can sign out; after sign out, the session is cleared.
 - [ ] Profile page shows the Rescan button only when the authenticated user's GitHub ID matches the profile owner's GitHub ID.
-- [ ] CLI `npx agentscore login` opens a browser and stores an auth token on completion.
-- [ ] CLI `npx agentscore logout` removes the stored token.
-- [ ] CLI `npx agentscore whoami` prints the authenticated username or "Not logged in".
+- [ ] CLI `node cli/dist/cli.js login` opens a browser and stores an auth token on completion.
+- [ ] CLI `node cli/dist/cli.js logout` removes the stored token.
+- [ ] CLI `node cli/dist/cli.js whoami` prints the authenticated username or "Not logged in".
 - [ ] CLI export flow triggers login if no valid token is stored.
 
 ---

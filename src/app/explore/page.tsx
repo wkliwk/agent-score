@@ -267,7 +267,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
                 <p className="mt-2 text-sm text-white/50 max-w-xs">
                   Run{" "}
                   <code className="font-mono text-emerald-400">
-                    npx agentscore export
+                    node cli/dist/cli.js export
                   </code>{" "}
                   to generate your profile and join the community.
                 </p>

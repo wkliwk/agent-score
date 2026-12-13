@@ -10,7 +10,7 @@ interface TerminalLine {
 }
 
 const TERMINAL_LINES: TerminalLine[] = [
-  { text: "$ npx agentscore export", color: "green", delay: 400, typing: true },
+  { text: "$ node cli/dist/cli.js export", color: "green", delay: 400, typing: true },
   { text: "", color: "dim", delay: 300 },
   { text: "Scanning ~/.claude/ ...", color: "dim", delay: 100 },
   { text: "", color: "dim", delay: 50 },
@@ -101,7 +101,7 @@ export default function TerminalAnimation() {
   return (
     <div
       className="rounded-xl bg-[#0d0d14] border border-white/10 p-5 font-mono text-xs leading-relaxed w-full overflow-hidden"
-      aria-label="Terminal animation showing npx agentscore export"
+      aria-label="Terminal animation showing node cli/dist/cli.js export"
       role="img"
     >
       {/* Terminal title bar */}

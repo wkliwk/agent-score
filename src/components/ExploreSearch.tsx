@@ -133,7 +133,7 @@ export default function ExploreSearch({ children }: ExploreSearchProps) {
               <p className="mt-2 text-sm text-white/40 max-w-xs">
                 Be the first to submit yours &mdash; run{" "}
                 <code className="font-mono text-emerald-400">
-                  npx agentscore export
+                  node cli/dist/cli.js export
                 </code>
               </p>
             </div>

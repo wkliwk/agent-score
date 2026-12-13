@@ -282,7 +282,7 @@ export async function runBundle(): Promise<void> {
         chalk.bold.white(`${API_URL}/u/${username}#bundle`) +
         "\n\n" +
         chalk.gray("Others can install with: ") +
-        chalk.white(`npx agentscore import @${username}`) +
+        chalk.white(`node cli/dist/cli.js import @${username}`) +
         "\n"
     );
   } catch (err) {
